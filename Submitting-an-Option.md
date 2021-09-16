@@ -86,11 +86,10 @@ use priority range `-∞` up to and including `99`. All values of `100` and abov
 that they are always applied after layout-specific options.
 
 ### 📂 values
-
 This is where it gets a bit more advanced. This folder can hold different values. A value JSON is a trimmed down layout
-JSON with support for only three root properties: `HideOnlineBtn`, `Files`, and `Anims`. In addition, it should always
-be accompanied by a special PNG (called an 'overlay') with the same name. This overlay is used to preview the value on
-the website. See the [example structure](#Structure) above
+
+### 📄 value.json
+JSON with support for only three root properties: `HideOnlineBtn`, `Files`, and `Anims`.
 
 An example of a `value.json` is shown below
 
@@ -265,6 +264,11 @@ mistake in the SwitchThemeInjector code. For example, the hex color code `0100AB
 // user inputs "F9C000FF" -->
 "text": "FF00C0F9"
 ```
+
+### 🖼️ value.png
+
+A value JSON should always be accompanied by a special PNG (called an 'overlay') with the same name. This overlay is used to preview the value on
+the website. See the [example structure](#Structure) above
 
 # Generating an Overlay
 
