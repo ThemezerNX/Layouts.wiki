@@ -34,18 +34,18 @@ There also is a special folder (only used for [options](Submitting-an-Option)):
 
 - `global`: items in here are available for all menus
 
-## 📂 layout name
+### 📂 layout name
 
 The name of this folder does not determine the name displayed on the website.
 
-## 📃 common.json
+#### 📃 common.json
 
 Not required. Only applicable when your layout uses a custom common JSON. The common layout is used to modify the
 footer, including button text/icons, the line and the controller icon. Only the `ResidentMenu` can have a `common.json`.
 
 Note that the support for common layouts is quite basic: they do not support options.
 
-## 📄 details.json
+#### 📄 details.json
 
 The `details.json` contains information to display on the website. You're allowed to edit the following fields:
 
@@ -64,16 +64,16 @@ The `details.json` contains information to display on the website. You're allowe
   The id will be displayed in the url. You must login **at least once** before submitting.
 - `color`: A hex color to display behind the overlay (example: `#7ca982`)
 
-## 📄 layout.json
+#### 📄 layout.json
 
 This is the actual layout JSON file you use in your themes. You should name it `layout.json` and add it to the folder.
 
-## 🖼️ overlay.png
+#### 🖼️ overlay.png
 
 In addition to the layout, you should also add an `overlay.png`. This is used to preview your layout on the website.
 [Read this](Creating-Overlays) for instructions on how to create such an overlay.
 
-## [📁 options (optional) ➡](Submitting-a-Layout)
+#### [📁 options (optional) ➡](Submitting-a-Layout)
 
 This folder will store the options a user can pick from on the website.
 
