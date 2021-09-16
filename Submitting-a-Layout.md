@@ -64,6 +64,19 @@ The `details.json` contains information to display on the website. You're allowe
   The id will be displayed in the url. You must login **at least once** before submitting.
 - `color`: A hex color to display behind the overlay (example: `#7ca982`)
 
+## 📄 layout.json
+
+This is the actual layout JSON file you use in your themes. You should name it `layout.json` and add it to the folder.
+
+## 🖼️ overlay.png
+
+In addition to the layout, you should also add an `overlay.png`. This is used to preview your layout on the website.
+[Read this](Creating-Overlays) for instructions on how to create such an overlay.
+
+## [📁 options (optional) ➡](Submitting-a-Layout)
+
+This folder will store the options a user can pick from on the website.
+
 # Submission Example
 
 _Note: I also recommend you to look at the files already in this repository._
