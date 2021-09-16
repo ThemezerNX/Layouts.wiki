@@ -262,7 +262,7 @@ _Note: I also recommend you to look at the files already in this repository._
 1. Enter a layout folder.
 2. Create an `options` folder, enter it.
 3. Create a folder for the option you want, enter it. For example, `Hide eShop button` (this is displayed on Themezer)
-4. Create an [`option.json`](#📂-option-name) file
+4. Create an [`option.json`](#-option-name) file
 6. Create a "value" (a combination of a JSON and PNG)
 
 ## **Checkbox**
