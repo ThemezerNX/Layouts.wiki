@@ -1,12 +1,10 @@
-# Submitting an Option
-
 Layout options are small JSON files with patches for the original layout. This way you can customize a layout even more.
 Submitting an option is a bit more advanced, though they're really awesome!
 Options also work with the JSON format.
 
 Below you can see a relevant part of the structure I showed you before:
 
-## Structure
+# Structure
 
 ```
 ..
@@ -44,11 +42,11 @@ the website using the `target filename/global` folder as shown below.
         └── 📁 options
 ```
 
-### 📂 option name
+## 📂 option name
 
 The name of this folder determines the name of the option. It is displayed on the website.
 
-### 📄 option.json
+## 📄 option.json
 
 This file contains some basic information about the option. It is required.  
 `typeOptions` is not required and the `min` and `max` fields are only supported for INTEGER values, DECIMAL values, or
@@ -68,7 +66,7 @@ STRING length.
 }
 ```
 
-### 📂 values
+## 📂 values
 
 This is where it gets a bit more advanced. This folder can hold different values. A value JSON is a trimmed down layout
 JSON with support for only three root properties: `HideOnlineBtn`, `Files`, and `Anims`. In addition, it should always
@@ -142,25 +140,25 @@ Layout options support a few different types:
 _Note that an option only supports one type at a time, meaning you can only let the user enter a single INTEGER value
 that you can use in your whole value JSON!_
 
-### Static options:
+## Static options:
 
 This applies to types:
 
 - `TOGGLE` (on/off)
 - `SELECT` (select between multiple values)
 
-##### TOGGLE:
+### - TOGGLE
 
 A toggle will show as a checkbox on the website. A TOGGLE only needs 1 value JSON + overlay PNG pair. The name of the
 value does not matter, though, the JSON and PNG should have the same name.
 
-##### SELECT:
+### - SELECT
 
 A select will show as a dropdown on the website. A SELECT requires multiple pairs of value JSONs and overlay PNGs, such
 as shown in the [second example structure above](#Structure). For this, the name of the values **does** matter. The name
 of the value JSON file (and thus PNG file as well) will be disabled on the website in the dropdown.
 
-### Options with user input
+## Options with user input
 
 This applies to types:
 
@@ -173,7 +171,7 @@ In order to work with user input, you have to do a bit of magic. In the JSON fil
 Themezer website eventually replaces this with the value input by the user. You can use this value anywhere and how
 often you like in the json value.
 
-##### INTEGER:
+### - INTEGER
 
 Special string: `??integer??`  
 INTEGER supports arithmetic operations. For example: `??{integer} * 2??`, `??max({integer}, 5)??`  
@@ -182,11 +180,11 @@ operations [see this](https://www.npmjs.com/package/expr-eval#expression-syntax)
 _Note: If the special string is the only thing between the quotation marks (`"`), the expression will be evaluated as a
 number, else it will be kept inside a string. See the examples below._
 
-###### Usage
+#### Usage
 
 _See DECIMAL_
 
-##### DECIMAL:
+### - DECIMAL
 
 Special string: `??decimal??`  
 DECIMAL supports arithmetic operations. For example: `??{integer} * 2.0??`, `??min({integer}, 5.0)??`  
@@ -195,7 +193,7 @@ operations [see this](https://www.npmjs.com/package/expr-eval#expression-syntax)
 _Note: If the special string is the only thing between the quotation marks (`"`), the expression will be evaluated as a
 number, else it will be kept inside a string. See the examples below._
 
-###### Example
+#### Usage
 
 The following are a few examples for INTEGER and DECIMAL:
 
@@ -221,12 +219,12 @@ If the expression is not the only thing between the quotation marks
 "animation": "length: 15"
 ```
 
-##### STRING:
+### - STRING
 
 Special string: `??string??`  
 This value will always simply be inserted as string. No parsing is done.
 
-###### Example
+#### Usage
 
 ```json
 "name": "??{string}??!!!"
@@ -234,14 +232,14 @@ This value will always simply be inserted as string. No parsing is done.
 "text": "Hello World!!!"
 ```
 
-##### COLOR:
+### - COLOR
 
 Special string: `??color??`
 This value will always simply be inserted as string. It will however be mirrored once applied. This is because of a
 mistake in the SwitchThemeInjector code. For example, the hex color code `0100ABFF` (rgba) would become
 `FFAB0001` (abgr).
 
-###### Example
+#### Usage
 
 ```json
 "ColorTL": "??{color}??"
@@ -249,7 +247,7 @@ mistake in the SwitchThemeInjector code. For example, the hex color code `0100AB
 "text": "FF00C0F9"
 ```
 
-## Generating an Overlay
+# Generating an Overlay
 
 As mentioned before, each value also requires a PNG overlay.
 [View those instructions here](Creating-Overlays).
@@ -258,14 +256,13 @@ As mentioned before, each value also requires a PNG overlay.
 
 _Note: I also recommend you to look at the files already in this repository._
 
-
 1. Enter a layout folder.
 2. Create an `options` folder, enter it.
 3. Create a folder for the option you want, enter it. For example, `Hide eShop button` (this is displayed on Themezer)
 4. Create an [`option.json`](#-option-name) file
 6. Create a "value" (a combination of a JSON and PNG)
 
-## **Checkbox**
+## Checkbox
 
 Now if you want to have a simple checkbox you only have to create a single value:
 
@@ -281,7 +278,7 @@ The values your add in this JSON will overwrite the values in the normal `layout
    the `enable.json` (or whatever you called it). Save the PNG as `enable.png`. It alwasy has to have the same file**
    name** (not file **extension**) as the json.
 
-## **Dropdown**
+## Dropdown
 
 If you prefer a dropdown with multiple choices do the same as above, but multiple times. Do note though that the JSON
 filename with now represents the dropdown text.

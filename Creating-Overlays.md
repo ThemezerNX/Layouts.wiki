@@ -1,5 +1,3 @@
-# Creating Overlays
-
 The recommended tool is the [overlay creator](https://themezer.net/tools/overlay-creator) on the Themezer website.
 
 1. Open the tool above.

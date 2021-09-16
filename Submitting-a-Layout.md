@@ -1,11 +1,9 @@
-# Submitting a Layout
-
 Submitting a layout is actually quite simple.  
 Layout submissions work with the JSON format.
 
 Below you can see a relevant part of the structure I showed you before:
 
-## Structure
+# Structure
 
 ```
 .
@@ -18,7 +16,7 @@ Below you can see a relevant part of the structure I showed you before:
         └── 📁 options
 ```
 
-### 📂 target filename
+## 📂 target filename
 
 _Note: all these folders already exist_
 
@@ -32,22 +30,22 @@ These are all supported menus. The 'target filename' folder may be called any of
 - `Psl` (Player Select)
 - `MyPage` (User Page)
 
-There also is a special folder (only used for [options](Submitting-Option)):
+There also is a special folder (only used for [options](Submitting-an-Option)):
 
 - `global`: items in here are available for all menus
 
-### 📂 layout name
+## 📂 layout name
 
 The name of this folder does not determine the name displayed on the website.
 
-### 📃 common.json
+## 📃 common.json
 
 Not required. Only applicable when your layout uses a custom common JSON. The common layout is used to modify the
 footer, including button text/icons, the line and the controller icon. Only the `ResidentMenu` can have a `common.json`.
 
 Note that the support for common layouts is quite basic: they do not support options.
 
-### 📄 details.json
+## 📄 details.json
 
 The `details.json` contains information to display on the website. You're allowed to edit the following fields:
 
