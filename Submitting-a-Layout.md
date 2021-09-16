@@ -58,11 +58,22 @@ The `details.json` contains information to display on the website. You're allowe
 }
 ```
 
-- `name`: The name of the layout
-- `description`: A short description of your layout
-- `creator_id`: Your discord user id. You can find this by visiting [this page](https://themezer.net/me) on Themezer.
-  The id will be displayed in the url. You must login **at least once** before submitting.
-- `color`: A hex color to display behind the overlay (example: `#7ca982`)
+##### name
+
+The name of the layout
+
+##### description
+
+A short description of your layout
+
+##### creator_id
+
+Your discord user id. You can find this by visiting [this page](https://themezer.net/me) on Themezer. The id will be
+displayed in the url. You must login **at least once** before submitting.
+
+##### color (optional)
+
+A hex color to display behind the overlay (example: `#7ca982`). You may leave this empty or remove the field altogether.
 
 #### 📄 layout.json
 
