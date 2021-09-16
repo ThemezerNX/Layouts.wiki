@@ -49,8 +49,9 @@ The name of this folder determines the name of the option. It is displayed on th
 ## 📄 option.json
 
 This file contains some basic information about the option. It is required.  
+
 `typeOptions` is not required and the `min` and `max` fields are only supported for INTEGER values, DECIMAL values, or
-STRING length.
+STRING lengths.
 
 ```json
 // option.json
@@ -59,9 +60,7 @@ STRING length.
     "type": "<Required. The type, either TOGGLE, SELECT, INTEGER, DECIMAL, STRING, or COLOR>",
     "typeOptions": {
         "min": 0,
-        // Only for INTEGER value, DECIMAL value, or STRING length
         "max": 100
-        // Only for INTEGER value, DECIMAL value, or STRING length
     }
 }
 ```
@@ -140,19 +139,19 @@ Layout options support a few different types:
 _Note that an option only supports one type at a time, meaning you can only let the user enter a single INTEGER value
 that you can use in your whole value JSON!_
 
-## Static options:
+## Static options
 
 This applies to types:
 
 - `TOGGLE` (on/off)
 - `SELECT` (select between multiple values)
 
-### - TOGGLE
+### TOGGLE
 
 A toggle will show as a checkbox on the website. A TOGGLE only needs 1 value JSON + overlay PNG pair. The name of the
 value does not matter, though, the JSON and PNG should have the same name.
 
-### - SELECT
+### SELECT
 
 A select will show as a dropdown on the website. A SELECT requires multiple pairs of value JSONs and overlay PNGs, such
 as shown in the [second example structure above](#Structure). For this, the name of the values **does** matter. The name
@@ -171,7 +170,7 @@ In order to work with user input, you have to do a bit of magic. In the JSON fil
 Themezer website eventually replaces this with the value input by the user. You can use this value anywhere and how
 often you like in the json value.
 
-### - INTEGER
+### INTEGER
 
 Special string: `??integer??`  
 INTEGER supports arithmetic operations. For example: `??{integer} * 2??`, `??max({integer}, 5)??`  
@@ -184,7 +183,7 @@ number, else it will be kept inside a string. See the examples below._
 
 _See DECIMAL_
 
-### - DECIMAL
+### DECIMAL
 
 Special string: `??decimal??`  
 DECIMAL supports arithmetic operations. For example: `??{integer} * 2.0??`, `??min({integer}, 5.0)??`  
@@ -219,7 +218,7 @@ If the expression is not the only thing between the quotation marks
 "animation": "length: 15"
 ```
 
-### - STRING
+### STRING
 
 Special string: `??string??`  
 This value will always simply be inserted as string. No parsing is done.
@@ -228,11 +227,11 @@ This value will always simply be inserted as string. No parsing is done.
 
 ```json
 "name": "??{string}??!!!"
-// user inputs 'Hello World' -->
+// user inputs "Hello World" -->
 "text": "Hello World!!!"
 ```
 
-### - COLOR
+### COLOR
 
 Special string: `??color??`
 This value will always simply be inserted as string. It will however be mirrored once applied. This is because of a
@@ -243,7 +242,7 @@ mistake in the SwitchThemeInjector code. For example, the hex color code `0100AB
 
 ```json
 "ColorTL": "??{color}??"
-// user inputs 'F9C000FF' -->
+// user inputs "F9C000FF" -->
 "text": "FF00C0F9"
 ```
 
