@@ -70,7 +70,7 @@ don't need this
 
 #### type
 
-Required. Either TOGGLE, SELECT, INTEGER, DECIMAL, STRING, or COLOR. See [static options](#Static-options)
+Required. Either TOGGLE, SELECT, INTEGER, DECIMAL, STRING, or COLOR. See [options without user input](#Options-without-user-input)
 and [options with user input](#Options-with-user-input) for more details.
 
 #### typeOptions
@@ -152,13 +152,13 @@ array.
 
 Layout options support a few different types:
 
-- Static options (finalized by you)
+- Options without user input (finalized by you)
 - Options that use user input (finalized by a user of the website)
 
 _Note that an option only supports one type at a time, meaning you can only let the user enter a single INTEGER value
 that you can use in your whole value JSON!_
 
-##### Static options
+##### Options without user input
 
 This applies to types:
 
