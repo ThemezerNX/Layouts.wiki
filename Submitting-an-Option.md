@@ -333,8 +333,8 @@ that the filenames now represent the value name shown in the dropdown.
 
 An example:
 
-4. Create a folder: `Scale`, enter it.
-5. Create a value pair: `70%.json` with a `70%.png`.
-5. Create another value pair: `50%.json` with a `50%.png`.
+7. Create a folder: `Scale`, enter it.
+8. Create a value pair: `70%.json` with a `70%.png`.
+9. Create another value pair: `50%.json` with a `50%.png`.
 
 _If with the above instructions, you're still not sure what to do, dm me (Migush#4096) on Discord._
