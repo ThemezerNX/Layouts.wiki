@@ -88,7 +88,7 @@ that they are always applied after layout-specific options.
 ### 📂 values
 This is where it gets a bit more advanced. This folder can hold different values. A value JSON is a trimmed down layout
 
-### 📄 value.json
+#### 📄 value.json
 JSON with support for only three root properties: `HideOnlineBtn`, `Files`, and `Anims`.
 
 An example of a `value.json` is shown below
@@ -158,25 +158,25 @@ Layout options support a few different types:
 _Note that an option only supports one type at a time, meaning you can only let the user enter a single INTEGER value
 that you can use in your whole value JSON!_
 
-#### Static options
+##### Static options
 
 This applies to types:
 
 - `TOGGLE` (on/off)
 - `SELECT` (select between multiple values)
 
-##### TOGGLE
+###### TOGGLE
 
 A toggle will show as a checkbox on the website. A TOGGLE only needs 1 value JSON + overlay PNG pair. The name of the
 value does not matter, though, the JSON and PNG should have the same name.
 
-##### SELECT
+###### SELECT
 
 A select will show as a dropdown on the website. A SELECT requires multiple pairs of value JSONs and overlay PNGs, such
 as shown in the [second example structure above](#Structure). For this, the name of the values **does** matter. The name
 of the value JSON file (and thus PNG file as well) will be disabled on the website in the dropdown.
 
-#### Options with user input
+##### Options with user input
 
 This applies to types:
 
@@ -189,7 +189,7 @@ In order to work with user input, you have to do a bit of magic. In the JSON fil
 Themezer website eventually replaces this with the value input by the user. You can use this value anywhere and how
 often you like in the json value.
 
-##### INTEGER
+###### INTEGER
 
 Special string: `??integer??`  
 INTEGER supports arithmetic operations. For example: `??{integer} * 2??`, `??max({integer}, 5)??`  
@@ -198,11 +198,10 @@ operations [see this](https://www.npmjs.com/package/expr-eval#expression-syntax)
 _Note: If the special string is the only thing between the quotation marks (`"`), the expression will be evaluated as a
 number, else it will be kept inside a string. See the examples below._
 
-###### Usage
-
+**Usage**  
 _See DECIMAL_
 
-##### DECIMAL
+###### DECIMAL
 
 Special string: `??decimal??`  
 DECIMAL supports arithmetic operations. For example: `??{integer} * 2.0??`, `??min({integer}, 5.0)??`  
@@ -211,8 +210,7 @@ operations [see this](https://www.npmjs.com/package/expr-eval#expression-syntax)
 _Note: If the special string is the only thing between the quotation marks (`"`), the expression will be evaluated as a
 number, else it will be kept inside a string. See the examples below._
 
-###### Usage
-
+**Usage**  
 The following are a few examples for INTEGER and DECIMAL:
 
 ```json
@@ -237,35 +235,33 @@ If the expression is not the only thing between the quotation marks
 "animation": "length: 15"
 ```
 
-##### STRING
+###### STRING
 
 Special string: `??string??`  
 This value will always simply be inserted as string. No parsing is done.
 
-###### Usage
-
+**Usage**
 ```json
 "name": "??{string}??!!!"
 // user inputs "Hello World" -->
 "text": "Hello World!!!"
 ```
 
-##### COLOR
+###### COLOR
 
 Special string: `??color??`
 This value will always simply be inserted as string. It will however be mirrored once applied. This is because of a
 mistake in the SwitchThemeInjector code. For example, the hex color code `0100ABFF` (rgba) would become
 `FFAB0001` (abgr).
 
-###### Usage
-
+**Usage**
 ```json
 "ColorTL": "??{color}??"
 // user inputs "F9C000FF" -->
 "text": "FF00C0F9"
 ```
 
-### 🖼️ value.png
+#### 🖼️ value.png
 
 A value JSON should always be accompanied by a special PNG (called an 'overlay') with the same name. This overlay is used to preview the value on
 the website. See the [example structure](#Structure) above
