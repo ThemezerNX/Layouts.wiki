@@ -20,7 +20,7 @@ An example:
 ...
 "AuthorName": "Name",
 "TargetName": "ResidentMenu.szs",
-"ID": "Themezer:1a|e96002f2-b47a-11ea-b3de-0242ac130004,4147c2f2-b47a-11ea-b3de-0242ac748591(\"hello\"),f057c2f2-b47a-11ea-b3de-0242ac130004(#FF00FFFF)",
+"ID": "Themezer:1a|e96002f2-b47a-11ea-b3de-0242ac130004,4147c2f2-b47a-11ea-b3de-0242ac748591(hello),f057c2f2-b47a-11ea-b3de-0242ac130004(#FF00FFFF)",
 ...
 ```
 
