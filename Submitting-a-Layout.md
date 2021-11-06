@@ -53,7 +53,7 @@ The `details.json` contains information to display on the website. You're allowe
 {
     "name": "",
     "description": "",
-    "creator_id": "",
+    "creatorId": "",
     "color": ""
 }
 ```
@@ -66,7 +66,7 @@ The name of the layout
 
 A short description of your layout
 
-##### creator_id
+##### creatorId
 
 Your discord user id. You can find this by visiting [this page](https://themezer.net/me) on Themezer. The id will be
 displayed in the url. You must login **at least once** before submitting.
@@ -103,7 +103,7 @@ _Note: I also recommend you to look at the files already in this repository._
 {
     "name": "<The name of your layout>",
     "description": "<A description of what your layout looks like or whatever>",
-    "creator_id": "<your creator ID (the ID in the url when you go to your profile on Themezer)>",
+    "creatorId": "<your creator ID (the ID in the url when you go to your profile on Themezer)>",
     "color": "#<a hex color code. this is not required>"
 }
 ```
