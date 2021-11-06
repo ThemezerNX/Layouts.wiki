@@ -53,13 +53,13 @@ This file contains some basic information about the option. It is required.
 ```json
 // option.json
 {
-    "description": "",
-    "type": "",
-    "typeOptions": {
-        "min": 0,
-        "max": 100
-    },
-    "priority": 1
+	"description": "",
+	"type": "",
+	"typeOptions": {
+		"min": 0,
+		"max": 100
+	},
+	"priority": 1
 }
 ```
 
@@ -99,53 +99,48 @@ An example of a `value.json` is shown below
 ```json
 // exampleValue.json
 {
-    "HideOnlineBtn": false,
-    "Files": [
-        {
-            "FileName": "blyt/Cursor3.bflyt",
-            "Patches": [
-                {
-                    "PaneName": "P_Main",
-                    "Visible": false
-                },
-                {
-                    "PaneName": "P_Grow",
-                    "UsdPatches": [
-                        {
-                            "PropName": "S_RoundRadius",
-                            "__self": null
-                        },
-                        {
-                            "PropName": "C_W",
-                            "PropValues": [
-                                "34",
-                                "0",
-                                "0",
-                                "0"
-                            ],
-                            "type": 1
-                        }
-                    ]
-                }
-            ]
-        }
-    ],
-    "Anims": []
+	"HideOnlineBtn": false,
+	"Files": [
+		{
+			"FileName": "blyt/Cursor3.bflyt",
+			"Patches": [
+				{
+					"PaneName": "P_Main",
+					"Visible": false
+				},
+				{
+					"PaneName": "P_Grow",
+					"UsdPatches": [
+						{
+							"PropName": "S_RoundRadius",
+							"__self": null
+						},
+						{
+							"PropName": "C_W",
+							"PropValues": ["34", "0", "0", "0"],
+							"type": 1
+						}
+					]
+				}
+			]
+		}
+	],
+	"Anims": []
 }
 ```
 
 What the value above will do is:
 
-- add or overwrite the `HideOnlineBtn` property with `false`
-- try to find or add an entry in `Files` with `FileName` `blyt/Cursor3.bflyt`
-    - then try to find or add an entry in `Patches` with `PaneName` `P_Main` and set the `Visible` property to `false`
-    - then try to find or add an entry in `Patches` with `PaneName` `P_Grow`
-        - then try to find or add an entry in `UsdPatches` with `PropName` `S_RoundRadius` and remove it from
-          the `UsdPatches`
-          array
-        - then try to find or add an entry in `UsdPatches` with `PropName` `C_W` and set the `PropValues`
-          to `["34", "0", "0", "0"]` and set `type` to `1`
-- ignore the `Anims` property
+-   add or overwrite the `HideOnlineBtn` property with `false`
+-   try to find or add an entry in `Files` with `FileName` `blyt/Cursor3.bflyt`
+    -   then try to find or add an entry in `Patches` with `PaneName` `P_Main` and set the `Visible` property to `false`
+    -   then try to find or add an entry in `Patches` with `PaneName` `P_Grow`
+        -   then try to find or add an entry in `UsdPatches` with `PropName` `S_RoundRadius` and remove it from
+            the `UsdPatches`
+            array
+        -   then try to find or add an entry in `UsdPatches` with `PropName` `C_W` and set the `PropValues`
+            to `["34", "0", "0", "0"]` and set `type` to `1`
+-   ignore the `Anims` property
 
 In addition to being able to find elements by `FileName`, `PaneName`, and `PropName`, it will also try to find array
 entries by the keys `GroupName`, `name`, `MaterialName`, and `unknown`.
@@ -155,8 +150,8 @@ array.
 
 Layout options support a few different types:
 
-- Options without user input (finalized by you)
-- Options that use user input (finalized by a user of the website)
+-   Options without user input (finalized by you)
+-   Options that use user input (finalized by a user of the website)
 
 _Note that an option only supports one type at a time, meaning you can only let the user enter a single INTEGER value
 that you can use in your whole value JSON!_
@@ -165,8 +160,8 @@ that you can use in your whole value JSON!_
 
 This applies to types:
 
-- `TOGGLE` (on/off)
-- `SELECT` (select between multiple values)
+-   `TOGGLE` (on/off)
+-   `SELECT` (select between multiple values)
 
 ###### TOGGLE
 
@@ -183,10 +178,10 @@ of the value JSON file (and thus PNG file as well) will be disabled on the websi
 
 This applies to types:
 
-- `INTEGER` (number without decimal)
-- `DECIMAL` (number with decimal)
-- `STRING` (text)
-- `COLOR` (hex color code in `#RRGGBBAA`).
+-   `INTEGER` (number without decimal)
+-   `DECIMAL` (number with decimal)
+-   `STRING` (text)
+-   `COLOR` (hex color code in `#RRGGBBAA`).
 
 In order to work with user input, you have to do a bit of magic. In the JSON file, you have to add a special string. The
 Themezer website eventually replaces this with the value input by the user. You can use this value anywhere and how
@@ -194,7 +189,7 @@ often you like in the json value.
 
 ###### INTEGER
 
-Special string: `??integer??`  
+Special string: `??{integer}??`  
 INTEGER supports arithmetic operations. For example: `??{integer} * 2??`, `??max({integer}, 5)??`  
 For a list of all supported arithmetic
 operations [see this](https://www.npmjs.com/package/expr-eval#expression-syntax)  
@@ -206,7 +201,7 @@ _See DECIMAL_
 
 ###### DECIMAL
 
-Special string: `??decimal??`  
+Special string: `??{decimal}??`  
 DECIMAL supports arithmetic operations. For example: `??{integer} * 2.0??`, `??min({integer}, 5.0)??`  
 For a list of all supported arithmetic
 operations [see this](https://www.npmjs.com/package/expr-eval#expression-syntax)  
@@ -240,7 +235,7 @@ If the expression is not the only thing between the quotation marks
 
 ###### STRING
 
-Special string: `??string??`  
+Special string: `??{string}??`  
 This value will always simply be inserted as string. No parsing is done.
 
 **Usage**
@@ -248,22 +243,26 @@ This value will always simply be inserted as string. No parsing is done.
 ```json
 "name": "??{string}??!!!"
 // user inputs "Hello World" -->
-"text": "Hello World!!!"
+"name": "Hello World!!!"
 ```
 
 ###### COLOR
 
-Special string: `??color??`
-This value will always simply be inserted as string. It will however be mirrored once applied. This is because of a
-mistake in the SwitchThemeInjector code. For example, the hex color code `0100ABFF` (rgba) would become
-`FFAB0001` (abgr).
+Special string: `??{color:RRGGBBAA}??`
+This value will always be inserted as string. The `RRGGBBAA` denotes the order of colors. User input is always treated as `RRGGBBAA`, but it can be inserted into the layout in a different format. This may be required for some color fields.
 
 **Usage**
 
 ```json
-"ColorTL": "??{color}??"
-// user inputs "F9C000FF" -->
-"text": "FF00C0F9"
+"ColorTL": "??{color::RRGGBBAA}??"
+// user inputs "F9C000FF" (RRGGBBAA) -->
+"ColorTL": "F9C000FF"
+```
+
+```json
+"ColorTL": "??{color::AABBGGRR}??"
+// user inputs "F9C000FF" (RRGGBBAA) -->
+"ColorTL": "FF00C0F9"
 ```
 
 #### 🖼️ value.png
@@ -280,20 +279,20 @@ As mentioned before, each value also requires a PNG overlay.
 
 _Note: I also recommend you to look at the files already in this repository._
 
-1. Enter a layout folder or the `global` folder.
+1. Enter a layout's folder or the `global` folder.
 2. Create an `options` folder, enter it.
 3. Create a folder for the option you want, enter it. For example, `Game icons size` (this is displayed on Themezer).
 4. Create an [`option.json`](#-option.json) file. For example:
-   ```json
-   // option.json
-   {
-       "description": "Change the scale game icons size. '1' is default. Value must be between '0.5' and '1.8'",
-       "type": "DECIMAL",
-       "typeOptions": {
-           "min": 0.5,
-           "max": 1.8
-       },
-       "priority": 100
+    ```json
+    // option.json
+    {
+    	"description": "Change the size of the game icons. `1` is the stock value. Value used in the preview is `0.5`",
+    	"type": "DECIMAL",
+    	"typeOptions": {
+    		"min": 0.5,
+    		"max": 1.8
+    	},
+    	"priority": 100
     }
     ```
 5. Create a `values` folder, enter it.
@@ -303,11 +302,11 @@ _Note: I also recommend you to look at the files already in this repository._
 
 7. Create a json file e.g. `enable.json`, open it.
 
-This basically has the same structure as a `layout.json` file, but the only three root (the first depth) fields it
-should have are `HideOnlineBtn`, `Files`, `Anims` and `uuid` (so no `"AuthorName"` etc.). The `uuid` is generated by
+This basically has the same structure as a `layout.json` file, but the only four root (the first depth) fields it
+should have are `HideOnlineBtn`, `Files`, `Anims` and `uuid` (so no `AuthorName` etc.). The `uuid` is generated by
 Themezer, don't add this yourself.
 
-8. Add the special keyword somewhere in your `enable.json`: `??decimal??`.
+8. Add the special keyword somewhere in your `enable.json`: `??{decimal}??`.
 
 The values you add in this JSON will overwrite (or add if they don't exist) the values in the normal `layout.json`
 
