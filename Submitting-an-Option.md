@@ -277,7 +277,7 @@ As mentioned before, each value also requires a PNG overlay.
 
 # Option Submission Example
 
-_Note: I also recommend you to look at the files already in this repository._
+_Note: I recommend you to look at the files already in this repository._
 
 1. Enter a layout's folder or the `global` folder.
 2. Create an `options` folder, enter it.
@@ -316,7 +316,7 @@ The values you add in this JSON will overwrite (or add if they don't exist) the 
 
 ## Toggle
 
-_Note that `typeOptions` is not supported for the TOGGLE type and that you should remove it_
+_Note that `typeOptions` is not supported for the TOGGLE type and that you should remove it_  
 Now if you want to have a simple checkbox you only have to create a single value:
 
 7. Create a json file e.g. `enable.json`, open it.
@@ -326,8 +326,8 @@ Now if you want to have a simple checkbox you only have to create a single value
 
 ## Select
 
-_Note that `typeOptions` is not supported for the TOGGLE type and that you should remove it_
-If you prefer a dropdown with multiple choices, follow steps [#7 and #8 above](#Toggle) multiple times. Do note though
+_Note that `typeOptions` is not supported for the TOGGLE type and that you should remove it_  
+If you prefer a dropdown with multiple choices, follow steps [#7 and #8 above](#decimal-1) multiple times. Do note though
 that the filenames now represent the value name shown in the dropdown.
 
 An example:
