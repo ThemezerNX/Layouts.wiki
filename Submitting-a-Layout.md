@@ -84,7 +84,7 @@ This is the actual layout JSON file you use in your themes. You should name it `
 In addition to the layout, you should also add an `overlay.png`. This is used to preview your layout on the website.
 [Read this](Creating-Overlays) for instructions on how to create such an overlay.
 
-#### [📁 options (optional) ➡](Submitting-a-Layout)
+#### [📁 options (optional) ➡](Submitting-an-Option)
 
 This folder will store the options a user can pick from on the website.
 
