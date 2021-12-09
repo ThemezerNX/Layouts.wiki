@@ -12,4 +12,4 @@ The recommended tool is the [overlay creator](https://themezer.net/tools/overlay
 10. Now go to section 2 on the tool's page.
 11. Open the screenshots in the corresponding fields.
 12. Click the button to create the overlay.
-13. Put the generated PNG next to the `layout.json` as `overlay.PNG`, or put it next to the value JSON file for your option. 
+13. Put the generated PNG next to the `layout.json` as `overlay.png`, or put it next to the value JSON file for your option. 
