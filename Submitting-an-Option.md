@@ -254,13 +254,13 @@ This value will always be inserted as string. The `RRGGBBAA` denotes the order o
 **Usage**
 
 ```json
-"ColorTL": "??{color::RRGGBBAA}??"
+"ColorTL": "??{color:RRGGBBAA}??"
 // user inputs "F9C000FF" (RRGGBBAA) -->
 "ColorTL": "F9C000FF"
 ```
 
 ```json
-"ColorTL": "??{color::AABBGGRR}??"
+"ColorTL": "??{color:AABBGGRR}??"
 // user inputs "F9C000FF" (RRGGBBAA) -->
 "ColorTL": "FF00C0F9"
 ```
