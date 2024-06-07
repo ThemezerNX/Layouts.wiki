@@ -1,3 +1,7 @@
+# **[WIP - all steps here and under 'Submitting' are not appliccable yet]**
+
+***
+
 # Disclaimer
 
 The instructions are a bit technical. If after reading them you still have no clue where to begin: **DM Migush#4096 on
@@ -77,4 +81,3 @@ Now, the time has come for you to read the instructions. I'd suggest to start wi
 ## 1. [Submitting a Layout ➡](Submitting-a-Layout)
 
 ## 2. [Submitting an Option ➡](Submitting-an-Option)
-
