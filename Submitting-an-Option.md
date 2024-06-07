@@ -156,6 +156,8 @@ Layout options support a few different types:
 _Note that an option only supports one type at a time, meaning you can only let the user enter a single INTEGER value
 that you can use in your whole value JSON!_
 
+***
+
 ##### Options without user input
 
 This applies to types:
@@ -173,6 +175,8 @@ value does not matter, though, the JSON and PNG should have the same name.
 A select will show as a dropdown on the website. A SELECT requires multiple pairs of value JSONs and overlay PNGs, such
 as shown in the [second example structure above](#Structure). For this, the name of the values **does** matter. The name
 of the value JSON file (and thus PNG file as well) will be displayed on the website in the dropdown.
+
+***
 
 ##### Options with user input
 
