@@ -104,4 +104,4 @@ _Note: I also recommend you to look at the files already in this repository._
 8. Create a layout overlay by following the ['Creating Overlays' guide](Creating-Overlays) and save it as `overlay.png`
    in your layout folder.
 
-_If with the above instructions, you're still not sure what to do, dm me (Migush) on Discord._
+_If with the above instructions, you're still not sure what to do, contact one of our moderators on Discord._
