@@ -7,94 +7,70 @@ Below you can see a relevant part of the structure I showed you before:
 # Structure
 
 ```
-..
-└── 📁 options
-    ├── 📂 [option name]
-    |   ├── 📄 option.json * // type: TOGGLE, INTEGER, DECIMAL, STRING, COLOR
-    |   └── 📂 values *
-    |       ├── 📄 enable.json *
-    |       └── 🖼️ enable.png *
-    |       // this is a checkbox, integer field, decimal field, textbox, or color picker respectively
-    |
-    └── 📂 [option name]
-        ├── 📄 option.json * // type: SELECT
-        └── 📂 values *
-            ├── 📄 [Choice1].json *
-            ├── 🖼️ [Choice1].png *
-            ├── 📄 [Choice2].json *
-            └── 🖼️ [Choice2].png *
-            // this is a dropdown
+targets
+└── 📂 [target filename *]
+    └── 📂 [layout name *]
+        ├── 📃 common.json
+        ├── 📄 details.json *
+        ├── 📄 layout.json *
+        ├── 🖼️ overlay.png *
+        └── 📁 options
+            ├── 📂 [PRIORITY_TYPE_NAME] // type: TOGGLE, INTEGER, DECIMAL, STRING, COLOR
+            |   ├── 📄 enable.json *
+            |   └── 🖼️ enable.png
+            |   // this is a checkbox, integer field, decimal field, textbox, or color picker respectively
+            |
+            └── 📂 [PRIORITY_TYPE_NAME] // type: SELECT
+                ├── 📄 [Choice1].json *
+                ├── 🖼️ [Choice1].png
+                ├── 📄 [Choice2].json *
+                └── 🖼️ [Choice2].png
+                // this is a dropdown
 ```
 
-_Note the difference between 'option' and 'value'. An option is a customization option (e.g., 'Icon Position'). A value
-is the possible value the user can pick from (e.g., 'center', 'bottom') or input themselves (e.g. '12', '00FF0AFF'). An
-option can have multiple values._
-
 Options are normally part of a single layout, however, they can also be made available for _all_ layouts of a menu on
-the website using the `target filename/global` folder as shown below.
+the website using the `[target]/_GLOBAL` folder as shown below.
 
 ```
 .
 └── 📂 [target filename *]
     ├── 📂 [layout name *]
     |   └── 📁 options
-    └── 📂 global
+    |       └── 📁 [PRIORITY_TYPE_NAME]
+    └── 📂 _GLOBAL
         └── 📁 options
+            └── 📁 [PRIORITY_TYPE_NAME]
 ```
 
-## 📂 option name
+## 📂 PRIORITY_TYPE_NAME
 
-The name of this folder determines the name of the option. It is displayed on the website.
+The name of this folder determines the order in which options are applied, the type, and the name. It is displayed on the website. 
 
-### 📄 option.json
+#### PRIORITY
 
-This file contains some basic information about the option. It is required.
+Usually you just want to increment priority by 1. The priority determines the order in which options are applied. For example, if the user applies one option with priority `1` and one with `4`. The option with priority `1` will be applied to the layout JSON first.
+Negative values are allowed as well. You may need this in case options modify values that are very close to each other.
+Normal options may use priority range `0` up to and including `1000`. _GLOBAL options should have a very high priority around 9999 (applied last).
 
-```json
-// option.json
-{
-	"description": "",
-	"type": "",
-	"typeOptions": {
-		"min": 0,
-		"max": 100
-	},
-	"priority": 1
-}
-```
-
-#### description (optional)
-
-Not required, but you could list a few possible values here or something. Don't make it too long. Leave empty if you
-don't need this
-
-#### type
+#### TYPE
 
 Required. Either TOGGLE, SELECT, INTEGER, DECIMAL, STRING, or COLOR.
 See [options without user input](#Options-without-user-input)
 and [options with user input](#Options-with-user-input) for more details.
 
-#### typeOptions
+#### NAME
 
-Not required. The `min` and `max` fields are only supported for INTEGER values, DECIMAL values, or STRING length.
+Name is required as it is displayed on the website. Do not use underscores in your name but spaces.
 
-#### priority
+### The actual values
 
-Not required. The priority determines the order in which options are applied. For example, if the user applies one
-option with priority `1` and one with `4`. The option with priority `1` will be applied to the layout JSON first.
-Negative values are allowed as well. You may need this in case options modify values that are very close to each other.
-Normal options may use priority range `-∞` up to and including `99`. All values of `100` and above are reserved for
-global options, such that they are always applied after layout-specific options.
+This is where it gets a bit more advanced. This folder can hold different values. A value JSON is a trimmed down layout.
 
-### 📂 values
+#### 📄 enabled.json
 
-This is where it gets a bit more advanced. This folder can hold different values. A value JSON is a trimmed down layout
+JSON with support for only three root properties: `HideOnlineBtn`, `TargetFirmware`, `Files`, and `Anims`.
 
-#### 📄 value.json
-
-JSON with support for only three root properties: `HideOnlineBtn`, `Files`, and `Anims`.
-
-An example of a `value.json` is shown below
+An example of a `enabled.json` is shown below
 
 ```json
 // exampleValue.json
@@ -285,36 +261,22 @@ _Note: I recommend you to look at the files already in this repository._
 
 1. Enter a layout's folder or the `global` folder.
 2. Create an `options` folder, enter it.
-3. Create a folder for the option you want, enter it. For example, `Game icons size` (this is displayed on Themezer).
-4. Create an [`option.json`](#-option.json) file. For example:
-    ```json
-    // option.json
-    {
-    	"description": "Change the size of the game icons. `1` is the stock value. Value used in the preview is `0.5`",
-    	"type": "DECIMAL",
-    	"typeOptions": {
-    		"min": 0.5,
-    		"max": 1.8
-    	},
-    	"priority": 100
-    }
-    ```
-5. Create a `values` folder, enter it.
-6. Create a value pair (a combination of a JSON and PNG) as follows:
+3. Create a folder for the option you want, enter it. For example, `1_DECIMAL_Game icons size`.
+4. Create a value pair (a combination of a JSON and PNG) as follows:
 
 ## Decimal
 
-7. Create a json file e.g. `enable.json`, open it.
+5. Create a json file e.g. `enable.json`, open it.
 
-This basically has the same structure as a `layout.json` file, but the only four root (the first depth) fields it
-should have are `HideOnlineBtn`, `Files`, `Anims` and `uuid` (so no `AuthorName` etc.). The `uuid` is generated by
+This basically has the same structure as a `layout.json` file, but the only five root (the first depth) fields it
+can have are `HideOnlineBtn`, `TargetFirmware`, `Files`, `Anims` and `uuid` (so no `AuthorName` etc.). The `uuid` is generated by
 Themezer, don't add this yourself.
 
-8. Add the special keyword somewhere in your `enable.json`: `??{decimal}??`.
+6. Add the special keyword somewhere in your `enable.json`: `??{decimal}??`.
 
 The values you add in this JSON will overwrite (or add if they don't exist) the values in the normal `layout.json`
 
-9. Create an overlay using the ['Creating Overlays' guide](Creating-Overlays). Make sure to select your option JSON when
+7. Create an overlay using the ['Creating Overlays' guide](Creating-Overlays). Make sure to select your option JSON when
    building the NXThemes. Save the PNG as `enable.png`. It must always have the same **file name** (not file
    **extension**) as the JSON file.
 
@@ -323,21 +285,20 @@ The values you add in this JSON will overwrite (or add if they don't exist) the 
 _Note that `typeOptions` is not supported for the TOGGLE type and that you should remove it_  
 Now if you want to have a simple checkbox you only have to create a single value:
 
-7. Create a json file e.g. `enable.json`, open it.
-8. Create an overlay using the ['Creating Overlays' guide](Creating-Overlays). Make sure to select your option JSON when
+5. Create a json file e.g. `enable.json`, open it.
+6. Create an overlay using the ['Creating Overlays' guide](Creating-Overlays). Make sure to select your option JSON when
    building the NXThemes. Save the PNG as `enable.png`. It must always have the same **file name** (not file
    **extension**) as the JSON file.
 
 ## Select
 
-_Note that `typeOptions` is not supported for the TOGGLE type and that you should remove it_  
 If you prefer a dropdown with multiple choices, follow steps [#7 and #8 above](#decimal-1) multiple times. Do note though
 that the filenames now represent the value name shown in the dropdown.
 
 An example:
 
-7. Create a folder: `Scale`, enter it.
-8. Create a value pair: `70%.json` with a `70%.png`.
-9. Create another value pair: `50%.json` with a `50%.png`.
+5. Create a folder: `Scale`, enter it.
+6. Create a value pair: `70%.json` with a `70%.png`.
+7. Create another value pair: `50%.json` with a `50%.png`.
 
 _If with the above instructions, you're still not sure what to do, dm me (Migush#4096) on Discord._
