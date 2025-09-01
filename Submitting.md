@@ -1,7 +1,3 @@
-# **[WIP - all steps here and under 'Submitting' are not appliccable yet]**
-
-***
-
 # Disclaimer
 
 The instructions are a bit technical. If after reading them you still have no clue where to begin: **DM Migush#4096 on
@@ -49,7 +45,7 @@ This repository has the following structure:
 (everything with a `*` is mandatory, and don't worry: I'll explain everything in the instructions below)
 
 ```
-.
+targets
 └── 📂 [target filename *]
     └── 📂 [layout name *]
         ├── 📃 common.json
@@ -57,21 +53,17 @@ This repository has the following structure:
         ├── 📄 layout.json *
         ├── 🖼️ overlay.png *
         └── 📁 options
-            ├── 📂 [option name]
-            |   ├── 📄 option.json * // type: TOGGLE, INTEGER, DECIMAL, STRING, COLOR
-            |   └── 📂 values *
-            |       ├── 📄 enable.json *
-            |       └── 🖼️ enable.png *
-            |       // this is a checkbox, integer field, decimal field, textbox, or color picker respectively
+            ├── 📂 [PRIORITY_TYPE_NAME] // type: TOGGLE, INTEGER, DECIMAL, STRING, COLOR
+            |   ├── 📄 enable.json *
+            |   └── 🖼️ enable.png
+            |   // this is a checkbox, integer field, decimal field, textbox, or color picker respectively
             |
-            └── 📂 [option name]
-                ├── 📄 option.json * // type: SELECT
-                └── 📂 values *
-                    ├── 📄 [Choice1].json *
-                    ├── 🖼️ [Choice1].png *
-                    ├── 📄 [Choice2].json *
-                    └── 🖼️ [Choice2].png *
-                    // this is a dropdown
+            └── 📂 [PRIORITY_TYPE_NAME] // type: SELECT
+                ├── 📄 [Choice1].json *
+                ├── 🖼️ [Choice1].png
+                ├── 📄 [Choice2].json *
+                └── 🖼️ [Choice2].png
+                // this is a dropdown
 ```
 
 # Instructions
