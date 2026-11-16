@@ -1,15 +1,26 @@
-The recommended tool is the [overlay creator](https://themezer.net/tools/overlay-creator) on the Themezer website.
+An overlay is a transparent PNG of a layout: everything the layout draws, without a background. The website draws it
+over the Switch's default background, or over a theme's own background, to preview the layout. Every layout has two:
+`overlay-dark.png` and `overlay-light.png`, one per Switch system theme.
 
-1. Open the tool above.
-2. In section 1, Select your layout in the 'layout' field
-3. Select an option your want to apply to your layout json (optional)
-4. Select a common layout (optional)
-5. Click the button to create two NXThemes: one with a black and one with a white background.
-6. Transfer the themes to the `themes` folder on your SD card.
-7. Install one theme, reboot, take a screenshot.
-8. Install the other theme, reboot take another screenshot.
-9. Transfer the screenshots to your pc.
-10. Now go to section 2 on the tool's page.
-11. Open the screenshots in the corresponding fields.
-12. Click the button to create the overlay.
-13. Put the generated PNG next to the `layout.json` as `overlay.png`, or put it next to the value JSON file for your option. 
+**You don't need to make overlays.** They're rendered by Themezer's renderer, from the console's own menu files:
+
+- **On a pull request**, the workflow renders the overlays of every layout you add or change. On a pull request from a
+  branch of this repository it commits them to that branch; on a pull request from a fork they're attached to the
+  workflow run instead.
+- **On every push to `master`**, the deploy workflow renders the overlays of every changed layout before Themezer imports
+  the commit.
+
+A layout's overlays are rendered again whenever its `layout.json`, `common.json` or `details.json` changes. Option
+previews aren't stored in the repository: the website renders them when someone picks an option.
+
+## Rendering locally
+
+To see the overlays before you open a pull request, run this in your checkout:
+
+```sh
+bun install
+bun run overlays master     # the layouts you changed since master, and any layout without overlays
+bun run overlays            # every layout (slow: the API renders 60 overlays a minute)
+```
+
+The script sends the layout JSON to the Themezer API, which renders it. It needs an internet connection and nothing else.

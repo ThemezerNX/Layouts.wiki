@@ -1,304 +1,183 @@
-Layout options are small JSON files with patches for the original layout. This way you can customize a layout even more.
-Submitting an option is a bit more advanced, though they're really awesome!
-Options also work with the JSON format.
-
-Below you can see a relevant part of the structure I showed you before:
+Options are small JSON patches on top of a layout. People pick them on the website, and Themezer merges them into the
+layout before it builds the theme.
 
 # Structure
 
 ```
 targets
-└── 📂 [target filename *]
-    └── 📂 [layout name *]
-        ├── 📃 common.json
-        ├── 📄 details.json *
-        ├── 📄 layout.json *
-        ├── 🖼️ overlay.png *
-        └── 📁 options
-            ├── 📂 [PRIORITY_TYPE_NAME] // type: TOGGLE, INTEGER, DECIMAL, STRING, COLOR
-            |   ├── 📄 enable.json *
-            |   └── 🖼️ enable.png
-            |   // this is a checkbox, integer field, decimal field, textbox, or color picker respectively
-            |
-            └── 📂 [PRIORITY_TYPE_NAME] // type: SELECT
-                ├── 📄 [Choice1].json *
-                ├── 🖼️ [Choice1].png
-                ├── 📄 [Choice2].json *
-                └── 🖼️ [Choice2].png
-                // this is a dropdown
-```
-
-Options are normally part of a single layout, however, they can also be made available for _all_ layouts of a menu on
-the website using the `[target]/_GLOBAL` folder as shown below.
-
-```
-.
-└── 📂 [target filename *]
+└── 📂 [menu *]
     ├── 📂 [layout name *]
     |   └── 📁 options
-    |       └── 📁 [PRIORITY_TYPE_NAME]
+    |       ├── 📂 [PRIORITY_TYPE_Name]   // TOGGLE, INTEGER, DECIMAL, STRING or COLOR
+    |       |   └── 📄 enable.json *
+    |       └── 📂 [PRIORITY_SELECT_Name]
+    |           ├── 📄 [Choice 1].json *
+    |           └── 📄 [Choice 2].json *
     └── 📂 _GLOBAL
         └── 📁 options
-            └── 📁 [PRIORITY_TYPE_NAME]
+            └── 📂 [PRIORITY_TYPE_Name]
 ```
 
-## 📂 PRIORITY_TYPE_NAME
+An option belongs to one layout. Options in a menu's `_GLOBAL` folder are offered for every layout of that menu.
 
-The name of this folder determines the order in which options are applied, the type, and the name. It is displayed on the website. 
+Colours don't belong in global options: theme-wide colours are set with colour palettes, not layout options. A layout can
+still offer a `COLOR` option for a colour of its own.
 
-#### PRIORITY
+## 📂 PRIORITY_TYPE_Name
 
-Usually you just want to increment priority by 1. The priority determines the order in which options are applied. For example, if the user applies one option with priority `1` and one with `4`. The option with priority `1` will be applied to the layout JSON first.
-Negative values are allowed as well. You may need this in case options modify values that are very close to each other.
-Normal options may use priority range `0` up to and including `1000`. _GLOBAL options should have a very high priority around 9999 (applied last).
+The folder name has three parts, separated by underscores.
 
-#### TYPE
+### PRIORITY
 
-Required. Either TOGGLE, SELECT, INTEGER, DECIMAL, STRING, or COLOR.
-See [options without user input](#Options-without-user-input)
-and [options with user input](#Options-with-user-input) for more details.
+A number that sets the order options are applied in. When someone picks several options, the one with the lowest priority
+is applied first, so the one with the highest priority wins where two options patch the same property. A layout's own
+options and its menu's `_GLOBAL` options are sorted together. Negative numbers are allowed.
 
-#### NAME
+### TYPE
 
-Name is required as it is displayed on the website. Do not use underscores in your name but spaces.
+One of:
 
-### The actual values
+| Type | Shows as | Values |
+|---|---|---|
+| `TOGGLE` | a switch | exactly one JSON |
+| `SELECT` | a dropdown | two or more JSONs, one per choice |
+| `INTEGER` | a whole-number field | exactly one JSON |
+| `DECIMAL` | a decimal field | exactly one JSON |
+| `STRING` | a text field | exactly one JSON |
+| `COLOR` | a colour picker | exactly one JSON |
 
-This is where it gets a bit more advanced. This folder can hold different values. A value JSON is a trimmed down layout.
+`INTEGER` and `DECIMAL` can take a range, and `STRING` a length range: `INTEGER(0,100)`, `DECIMAL(0.5,2)`, `STRING(1,20)`.
+For example: `4_INTEGER(1,10)_Cursor Border Size`.
 
-#### 📄 enabled.json
+### Name
 
-JSON with support for only three root properties: `HideOnlineBtn`, `TargetFirmware`, `Files`, and `Anims`.
+The option's name on the website. Use spaces, not underscores.
 
-An example of a `enabled.json` is shown below
+# The value JSON
+
+A value JSON is a trimmed-down layout. Only these root properties are read:
+
+- `HideOnlineBtn`
+- `TargetFirmware`
+- `Files`
+- `Anims`
+
+The `uuid` is added automatically; don't add it yourself.
+
+For a `TOGGLE` or a field type, the file name doesn't matter (`enable.json` by convention). For a `SELECT`, each file
+name is a choice in the dropdown: `Small.json`, `Large.json`.
+
+## How a value is merged
 
 ```json
-// exampleValue.json
 {
-	"HideOnlineBtn": false,
-	"Files": [
-		{
-			"FileName": "blyt/Cursor3.bflyt",
-			"Patches": [
-				{
-					"PaneName": "P_Main",
-					"Visible": false
-				},
-				{
-					"PaneName": "P_Grow",
-					"UsdPatches": [
-						{
-							"PropName": "S_RoundRadius",
-							"__self": null
-						},
-						{
-							"PropName": "C_W",
-							"PropValues": ["34", "0", "0", "0"],
-							"type": 1
-						}
-					]
-				}
-			]
-		}
-	],
-	"Anims": []
+    "HideOnlineBtn": false,
+    "Files": [
+        {
+            "FileName": "blyt/Cursor3.bflyt",
+            "Patches": [
+                {
+                    "PaneName": "P_Main",
+                    "Visible": false
+                },
+                {
+                    "PaneName": "P_Grow",
+                    "UsdPatches": [
+                        {
+                            "PropName": "S_RoundRadius",
+                            "__self": null
+                        },
+                        {
+                            "PropName": "C_W",
+                            "PropValues": ["34", "0", "0", "0"],
+                            "type": 1
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
 }
 ```
 
-What the value above will do is:
+This value:
 
--   add or overwrite the `HideOnlineBtn` property with `false`
--   try to find or add an entry in `Files` with `FileName` `blyt/Cursor3.bflyt`
-    -   then try to find or add an entry in `Patches` with `PaneName` `P_Main` and set the `Visible` property to `false`
-    -   then try to find or add an entry in `Patches` with `PaneName` `P_Grow`
-        -   then try to find or add an entry in `UsdPatches` with `PropName` `S_RoundRadius` and remove it from
-            the `UsdPatches`
-            array
-        -   then try to find or add an entry in `UsdPatches` with `PropName` `C_W` and set the `PropValues`
-            to `["34", "0", "0", "0"]` and set `type` to `1`
--   ignore the `Anims` property
+- sets `HideOnlineBtn` to `false`;
+- finds the `Files` entry with `FileName` `blyt/Cursor3.bflyt`, or adds it;
+  - finds the `Patches` entry with `PaneName` `P_Main`, or adds it, and sets `Visible` to `false`;
+  - finds the `Patches` entry with `PaneName` `P_Grow`, or adds it;
+    - removes the `UsdPatches` entry with `PropName` `S_RoundRadius`;
+    - finds the `UsdPatches` entry with `PropName` `C_W`, or adds it, and sets its `PropValues` and `type`.
 
-In addition to being able to find elements by `FileName`, `PaneName`, and `PropName`, it will also try to find array
-entries by the keys `GroupName`, `name`, `MaterialName`, and `unknown`.
+Array entries are matched by `FileName`, `PaneName`, `PropName`, `GroupName`, `MaterialName`, `Name`, `name` or
+`unknown`. `"__self": null` removes the entry it's in.
 
-`"__self": null` is a special property. By adding it to an element, it will remove the element itself from the parent
-array.
+# Options with user input
 
-Layout options support a few different types:
+`INTEGER`, `DECIMAL`, `STRING` and `COLOR` options insert what the user enters. Put a token in the value JSON where the
+value goes; you can use it as often as you like.
 
--   Options without user input (finalized by you)
--   Options that use user input (finalized by a user of the website)
+## INTEGER and DECIMAL
 
-_Note that an option only supports one type at a time, meaning you can only let the user enter a single INTEGER value
-that you can use in your whole value JSON!_
+Tokens: `??{integer}??` and `??{decimal}??`.
 
-***
+The token can be an expression: `??{integer} * 2??`, `??max({decimal}, 0.5)??`. See the
+[expression syntax](https://github.com/silentmatt/expr-eval#expression-syntax).
 
-##### Options without user input
-
-This applies to types:
-
--   `TOGGLE` (on/off)
--   `SELECT` (select between multiple values)
-
-###### TOGGLE
-
-A toggle will show as a checkbox on the website. A TOGGLE only needs 1 value JSON + overlay PNG pair. The name of the
-value does not matter, though, the JSON and PNG should have the same name.
-
-###### SELECT
-
-A select will show as a dropdown on the website. A SELECT requires multiple pairs of value JSONs and overlay PNGs, such
-as shown in the [second example structure above](#Structure). For this, the name of the values **does** matter. The name
-of the value JSON file (and thus PNG file as well) will be displayed on the website in the dropdown.
-
-***
-
-##### Options with user input
-
-This applies to types:
-
--   `INTEGER` (number without decimal)
--   `DECIMAL` (number with decimal)
--   `STRING` (text)
--   `COLOR` (hex color code in `#RRGGBBAA`).
-
-In order to work with user input, you have to do a bit of magic. In the JSON file, you have to add a special string. The
-Themezer website eventually replaces this with the value input by the user. You can use this value anywhere and how
-often you like in the json value.
-
-###### INTEGER
-
-Special string: `??{integer}??`  
-INTEGER supports arithmetic operations. For example: `??{integer} * 2??`, `??max({integer}, 5)??`  
-For a list of all supported arithmetic
-operations [see this](https://www.npmjs.com/package/expr-eval#expression-syntax)  
-_Note: If the special string is the only thing between the quotation marks (`"`), the expression will be evaluated as a
-number, else it will be kept inside a string. See the examples below._
-
-**Usage**  
-_See DECIMAL_
-
-###### DECIMAL
-
-Special string: `??{decimal}??`  
-DECIMAL supports arithmetic operations. For example: `??{integer} * 2.0??`, `??min({integer}, 5.0)??`  
-For a list of all supported arithmetic
-operations [see this](https://www.npmjs.com/package/expr-eval#expression-syntax)  
-_Note: If the special string is the only thing between the quotation marks (`"`), the expression will be evaluated as a
-number, else it will be kept inside a string. See the examples below._
-
-**Usage**  
-The following are a few examples for INTEGER and DECIMAL:
+When the token fills a whole string (`"??{integer}??"`), it becomes a number. Inside `PropValues`, which the installer
+reads as strings, it stays a string. Anywhere else, the result is put into the surrounding text:
 
 ```json
 "width": "??{integer}??"
-// user inputs '10' -->
+// user enters 10 -->
 "width": 10
 ```
 
-Decimals also work
-
 ```json
 "width": "??max({decimal}, 20.0)??"
-// user inputs '10.0' -->
-"width": 20.0
+// user enters 10.0 -->
+"width": 20
 ```
-
-If the expression is not the only thing between the quotation marks
 
 ```json
-"animation": "length: ??{integer} + 5??"
-// user inputs '10' -->
-"animation": "length: 15"
+"PropValues": ["??{integer} * 2??"]
+// user enters 5 -->
+"PropValues": ["10"]
 ```
 
-###### STRING
+## STRING
 
-Special string: `??{string}??`  
-This value will always simply be inserted as string. No parsing is done.
-
-**Usage**
+Token: `??{string}??`. The text is inserted as is, escaped for JSON.
 
 ```json
-"name": "??{string}??!!!"
-// user inputs "Hello World" -->
-"name": "Hello World!!!"
+"Text": "??{string}??!"
+// user enters Hello -->
+"Text": "Hello!"
 ```
 
-###### COLOR
+## COLOR
 
-Special string: `??{color:RRGGBBAA}??`
-This value will always be inserted as string. The `RRGGBBAA` denotes the order of colors. User input is always treated as `RRGGBBAA`, but it can be inserted into the layout in a different format. This may be required for some color fields.
+The user picks a colour; it's inserted in the format the token asks for:
 
-**Usage**
-
-```json
-"ColorTL": "??{color:RRGGBBAA}??"
-// user inputs "F9C000FF" (RRGGBBAA) -->
-"ColorTL": "F9C000FF"
-```
+- `??{color:RRGGBBAA}??`: hex pairs in any order, from one to four of `RR`, `GG`, `BB` and `AA`. Write the pairs in the
+  order the layout field expects, for example `??{color:AABBGGRR}??` or `??{color:BBGGRR}??`.
+- `??{color:R}??`, `??{color:G}??`, `??{color:B}??`, `??{color:A}??`: one channel as a number from 0 to 1, for USD colours
+  such as `S_DropShadowColor`.
 
 ```json
 "ColorTL": "??{color:AABBGGRR}??"
-// user inputs "F9C000FF" (RRGGBBAA) -->
+// user picks #F9C000FF -->
 "ColorTL": "FF00C0F9"
 ```
 
-#### 🖼️ value.png
+# Submission example
 
-A value JSON should always be accompanied by a special PNG (called an 'overlay') with the same name. This overlay is
-used to preview the value on the website. See the [example structure](#Structure) above
+_Look at the options already in the repository for more examples._
 
-# Generating an Overlay
-
-As mentioned before, each value also requires a PNG overlay.
-[View those instructions here](Creating-Overlays).
-
-# Option Submission Example
-
-_Note: I recommend you to look at the files already in this repository._
-
-1. Enter a layout's folder or the `global` folder.
-2. Create an `options` folder, enter it.
-3. Create a folder for the option you want, enter it. For example, `1_DECIMAL_Game icons size`.
-4. Create a value pair (a combination of a JSON and PNG) as follows:
-
-## Decimal
-
-5. Create a json file e.g. `enable.json`, open it.
-
-This basically has the same structure as a `layout.json` file, but the only five root (the first depth) fields it
-can have are `HideOnlineBtn`, `TargetFirmware`, `Files`, `Anims` and `uuid` (so no `AuthorName` etc.). The `uuid` is generated by
-Themezer, don't add this yourself.
-
-6. Add the special keyword somewhere in your `enable.json`: `??{decimal}??`.
-
-The values you add in this JSON will overwrite (or add if they don't exist) the values in the normal `layout.json`
-
-7. Create an overlay using the ['Creating Overlays' guide](Creating-Overlays). Make sure to select your option JSON when
-   building the NXThemes. Save the PNG as `enable.png`. It must always have the same **file name** (not file
-   **extension**) as the JSON file.
-
-## Toggle
-
-_Note that `typeOptions` is not supported for the TOGGLE type and that you should remove it_  
-Now if you want to have a simple checkbox you only have to create a single value:
-
-5. Create a json file e.g. `enable.json`, open it.
-6. Create an overlay using the ['Creating Overlays' guide](Creating-Overlays). Make sure to select your option JSON when
-   building the NXThemes. Save the PNG as `enable.png`. It must always have the same **file name** (not file
-   **extension**) as the JSON file.
-
-## Select
-
-If you prefer a dropdown with multiple choices, follow steps [#7 and #8 above](#decimal-1) multiple times. Do note though
-that the filenames now represent the value name shown in the dropdown.
-
-An example:
-
-5. Create a folder: `Scale`, enter it.
-6. Create a value pair: `70%.json` with a `70%.png`.
-7. Create another value pair: `50%.json` with a `50%.png`.
-
-_If with the above instructions, you're still not sure what to do, dm me (Migush#4096) on Discord._
+1. Open your layout's folder, or the menu's `_GLOBAL` folder, and create an `options` folder in it.
+2. Create a folder for the option, for example `5_DECIMAL(0.5,2)_Game Icon Size`.
+3. Add the value JSON:
+   - for a `TOGGLE` or a field type, one file such as `enable.json`;
+   - for a `SELECT`, one file per choice, such as `Small.json` and `Large.json`.
+4. For a field type, put its token in the JSON, for example `??{decimal}??`.
+5. Open a pull request. The workflow checks your option; its preview is rendered on the website when someone picks it.

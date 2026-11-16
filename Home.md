@@ -1,8 +1,9 @@
 # Welcome to the Layouts wiki!
 
-This repository holds all layouts and options available on the [Themezer.net](https://themezer.net/) website. Layout
-options are small JSON files with patches for the original layout. This way you can customize a layout even more.
+This repository holds every layout and layout option on [Themezer](https://themezer.net/switch/layouts). A layout is the
+JSON file the NXThemes Installer patches a Switch menu with. Options are small JSON patches on top of a layout, so people
+can customize it on the website without writing any JSON themselves.
 
-Layout and option submissions happen through pull requests. Anyone with a GitHub account can contribute.
+Layouts and options are submitted through pull requests. Anyone with a GitHub account can contribute.
 
 # [Start here ➡](Submitting)
